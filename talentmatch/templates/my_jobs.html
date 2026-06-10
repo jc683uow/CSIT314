@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}My Job Postings{% endblock %}
+{% block content %}
+<h1>My Job Postings</h1>
+<a class="btn btn-primary" href="{{ url_for('post_job') }}" style="margin-bottom:20px; display:inline-block;">+ Post New Job</a>
+
+{% if jobs %}
+    {% for job in jobs %}
+    <div class="card">
+        <h3>{{ job.job_title }}</h3>
+        <p><strong>{{ job.company_name }}</strong> &nbsp;·&nbsp; {{ job.location }} &nbsp;·&nbsp;
+            <span class="badge">{{ job.work_mode }}</span></p>
+        <p style="margin-top:8px;">{{ job.description[:180] }}{% if job.description|length > 180 %}...{% endif %}</p>
+        <p style="margin-top:8px;">
+            <span class="tag">📚 {{ job.required_education }}</span> &nbsp;
+            <span class="tag">⏱ {{ job.years_experience }}+ yrs exp</span>
+        </p>
+        <p style="margin-top:8px;">
+            {% for skill in job.required_skills.split(',') %}
+                <span class="badge">{{ skill.strip() }}</span>
+            {% endfor %}
+        </p>
+        <a class="btn btn-secondary" href="{{ url_for('employer_recommendations', job_id=job.id) }}"
+           style="margin-top:10px; display:inline-block;">🎯 View Top 10 Recommended Candidates</a>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty">You haven't posted any jobs yet. <a href="{{ url_for('post_job') }}">Post your first job</a>.</div>
+{% endif %}
+{% endblock %}

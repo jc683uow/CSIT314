@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Job Recommendations{% endblock %}
+{% block content %}
+<h1>🎯 Top 10 Recommended Jobs For You</h1>
+<p style="color:#555; margin-bottom:20px; font-size:14px;">
+    Based on your profile, skills, and education — ranked by relevance.
+</p>
+
+{% if jobs %}
+    {% for job in jobs %}
+    <div class="card">
+        <h3>{{ job.job_title }}</h3>
+        <p><strong>{{ job.company_name }}</strong> &nbsp;·&nbsp; {{ job.location }} &nbsp;·&nbsp;
+            <span class="badge">{{ job.work_mode }}</span></p>
+        <p style="margin-top:8px;">{{ job.description[:200] }}{% if job.description|length > 200 %}...{% endif %}</p>
+        <p style="margin-top:8px;">
+            <span class="tag">📚 {{ job.required_education }}</span> &nbsp;
+            <span class="tag">⏱ {{ job.years_experience }}+ yrs exp</span>
+        </p>
+        <p style="margin-top:6px;">
+            {% for skill in job.required_skills.split(',') %}
+                <span class="badge">{{ skill.strip() }}</span>
+            {% endfor %}
+        </p>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty">No job postings available yet. Check back later!</div>
+{% endif %}
+{% endblock %}

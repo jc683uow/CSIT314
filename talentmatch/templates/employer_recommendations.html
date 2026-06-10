@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Recommended Candidates{% endblock %}
+{% block content %}
+<a href="{{ url_for('my_jobs') }}" style="font-size:14px; color:#1a73e8;">← Back to My Jobs</a>
+<h1 style="margin-top:12px;">🎯 Top 10 Candidates for "{{ job.job_title }}"</h1>
+<p style="color:#555; margin-bottom:20px; font-size:14px;">
+    Ranked by relevance to your job description and requirements.
+</p>
+
+{% if candidates %}
+    {% for c in candidates %}
+    <div class="card">
+        <h3>{{ c.full_name or 'Unnamed Candidate' }}</h3>
+        <p>{{ c.email }} &nbsp;·&nbsp; <span class="tag">📚 {{ c.education }}</span> &nbsp;·&nbsp;
+           <span class="tag">🎓 {{ c.major }}</span> &nbsp;·&nbsp;
+           <span class="tag">⏱ {{ c.years_experience }} yrs exp</span></p>
+        {% if c.bio %}
+        <p style="margin-top:8px;">{{ c.bio[:180] }}{% if c.bio|length > 180 %}...{% endif %}</p>
+        {% endif %}
+        <p style="margin-top:8px;">
+            {% for skill in (c.skills or '').split(',') %}
+                {% if skill.strip() %}<span class="badge">{{ skill.strip() }}</span>{% endif %}
+            {% endfor %}
+        </p>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty">No candidates have registered yet.</div>
+{% endif %}
+{% endblock %}

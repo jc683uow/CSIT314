@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}My Profile{% endblock %}
+{% block content %}
+<h1>My Candidate Profile</h1>
+<div class="card">
+    <form method="POST">
+        <label>Full Name</label>
+        <input type="text" name="full_name" value="{{ profile.full_name if profile else '' }}" required>
+
+        <label>Phone / Contact</label>
+        <input type="text" name="phone" value="{{ profile.phone if profile else '' }}">
+
+        <label>Education Level (e.g. Bachelor's, Master's)</label>
+        <input type="text" name="education" value="{{ profile.education if profile else '' }}" required>
+
+        <label>Major / Field of Study</label>
+        <input type="text" name="major" value="{{ profile.major if profile else '' }}">
+
+        <label>Years of Experience</label>
+        <input type="number" name="years_experience" min="0" value="{{ profile.years_experience if profile else 0 }}" required>
+
+        <label>Skills (comma-separated, e.g. Python, SQL, Machine Learning)</label>
+        <input type="text" name="skills" value="{{ profile.skills if profile else '' }}">
+
+        <label>Bio / Summary</label>
+        <textarea name="bio">{{ profile.bio if profile else '' }}</textarea>
+
+        <button class="btn btn-primary" type="submit">Save Profile</button>
+    </form>
+</div>
+{% endblock %}

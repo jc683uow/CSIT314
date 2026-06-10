@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block title %}Browse Candidates{% endblock %}
+{% block content %}
+<h1>Browse Candidates</h1>
+
+<form method="GET">
+    <div class="filter-bar">
+        <input type="text" name="q" placeholder="Search by name, skill, major..." value="{{ search_q }}">
+        <input type="text" name="skill" placeholder="Filter by skill..." value="{{ skill_filter }}">
+        <input type="text" name="education" placeholder="Filter by education..." value="{{ edu_filter }}">
+        <input type="number" name="experience" placeholder="Min years exp" value="{{ exp_filter }}" min="0">
+        <button class="btn btn-primary" type="submit">Search / Filter</button>
+        <a class="btn btn-secondary" href="{{ url_for('employer_home') }}">Clear</a>
+    </div>
+</form>
+
+<p style="font-size:14px; color:#555; margin-bottom:16px;">{{ candidates|length }} candidate(s) found</p>
+
+{% if candidates %}
+    {% for c in candidates %}
+    <div class="card">
+        <h3>{{ c.full_name or 'Unnamed Candidate' }}</h3>
+        <p>{{ c.email }} &nbsp;·&nbsp; <span class="tag">📚 {{ c.education }}</span> &nbsp;·&nbsp;
+           <span class="tag">🎓 {{ c.major }}</span> &nbsp;·&nbsp;
+           <span class="tag">⏱ {{ c.years_experience }} yrs exp</span></p>
+        {% if c.bio %}
+        <p style="margin-top:8px;">{{ c.bio[:180] }}{% if c.bio|length > 180 %}...{% endif %}</p>
+        {% endif %}
+        <p style="margin-top:8px;">
+            {% for skill in (c.skills or '').split(',') %}
+                {% if skill.strip() %}<span class="badge">{{ skill.strip() }}</span>{% endif %}
+            {% endfor %}
+        </p>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty">No candidates match your filters.</div>
+{% endif %}
+{% endblock %}
