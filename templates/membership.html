@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Membership{% endblock %}
+{% block content %}
+<div style="max-width:500px; margin: 40px auto;">
+    <div class="card" style="text-align:center;">
+        <h1>⭐ TalentMatch Membership</h1>
+        <p style="margin: 16px 0; font-size:15px;">Unlock unlimited recommendations and get matched with more opportunities.</p>
+
+        <div style="display:flex; gap:16px; margin: 24px 0;">
+            <div style="flex:1; border:1px solid #ddd; border-radius:6px; padding:16px;">
+                <h2 style="color:#555;">Free</h2>
+                <p style="font-size:24px; font-weight:bold; margin:8px 0;">$0</p>
+                <p style="font-size:14px; color:#777;">Top 10 recommendations only</p>
+            </div>
+            <div style="flex:1; border:2px solid #ffd700; border-radius:6px; padding:16px; background:#fffdf0;">
+                <h2 style="color:#b8860b;">Member</h2>
+                <p style="font-size:24px; font-weight:bold; margin:8px 0;">$9.99<span style="font-size:14px; font-weight:normal;">/mo</span></p>
+                <p style="font-size:14px; color:#777;">Unlimited recommendations</p>
+            </div>
+        </div>
+
+        {% if session.is_member %}
+            <p style="color: #155724; background:#d4edda; padding:12px; border-radius:4px;">
+                ✅ You are already a member!
+            </p>
+        {% else %}
+            <form method="POST">
+                <button class="btn btn-gold" type="submit" style="width:100%; font-size:16px; padding:14px;">
+                    Activate Membership
+                </button>
+                <p style="font-size:12px; color:#999; margin-top:8px;">(Demo: free activation, no payment required)</p>
+            </form>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

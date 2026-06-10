@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TalentMatch - {% block title %}{% endblock %}</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; background: #f5f5f5; color: #333; }
+        nav {
+            background: #1a73e8; color: white; padding: 12px 24px;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        nav a { color: white; text-decoration: none; margin-left: 16px; font-size: 14px; }
+        nav a:hover { text-decoration: underline; }
+        nav .brand { font-size: 20px; font-weight: bold; }
+        .member-badge { background: #ffd700; color: #333; font-size: 11px; padding: 2px 7px; border-radius: 10px; font-weight: bold; margin-left: 6px; }
+        .container { max-width: 960px; margin: 32px auto; padding: 0 16px; }
+        h1 { font-size: 24px; margin-bottom: 20px; }
+        h2 { font-size: 18px; margin-bottom: 12px; }
+        .card { background: white; border: 1px solid #ddd; border-radius: 6px; padding: 20px; margin-bottom: 16px; }
+        .card h3 { font-size: 16px; margin-bottom: 8px; color: #1a73e8; }
+        .card p { font-size: 14px; color: #555; margin-bottom: 4px; }
+        .badge { display: inline-block; background: #e8f0fe; color: #1a73e8; font-size: 12px; padding: 2px 8px; border-radius: 12px; margin: 2px; }
+        form label { display: block; font-size: 14px; font-weight: bold; margin: 12px 0 4px; }
+        form input, form textarea, form select { width: 100%; padding: 8px 10px; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        form textarea { height: 100px; resize: vertical; }
+        .btn { display: inline-block; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 14px; text-decoration: none; margin-top: 4px; }
+        .btn-primary { background: #1a73e8; color: white; }
+        .btn-primary:hover { background: #1558b0; }
+        .btn-secondary { background: #eee; color: #333; }
+        .btn-gold { background: #ffd700; color: #333; font-weight: bold; }
+        .search-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .search-bar input, .search-bar select { flex: 1; min-width: 140px; }
+        .flash-success { background: #d4edda; color: #155724; padding: 10px 16px; border-radius: 4px; margin-bottom: 16px; }
+        .flash-error { background: #f8d7da; color: #721c24; padding: 10px 16px; border-radius: 4px; margin-bottom: 16px; }
+        .tag { font-size: 13px; color: #777; }
+        .empty { text-align: center; color: #888; padding: 40px; }
+        .membership-banner { background: #fff8e1; border: 1px solid #ffd700; border-radius: 6px; padding: 12px 16px; margin-bottom: 20px; font-size: 14px; }
+    </style>
+</head>
+<body>
+<nav>
+    <span class="brand">🎯 TalentMatch</span>
+    <div>
+        {% if session.user_id %}
+            <span style="font-size:13px;">{{ session.email }}</span>
+            {% if session.is_member %}<span class="member-badge">⭐ Member</span>{% endif %}
+            {% if session.role == 'candidate' %}
+                <a href="{{ url_for('candidate_home') }}">Jobs</a>
+                <a href="{{ url_for('candidate_profile') }}">My Profile</a>
+                <a href="{{ url_for('candidate_recommendations') }}">Recommendations</a>
+            {% else %}
+                <a href="{{ url_for('employer_home') }}">Candidates</a>
+                <a href="{{ url_for('post_job') }}">Post Job</a>
+                <a href="{{ url_for('my_jobs') }}">My Jobs</a>
+            {% endif %}
+            {% if not session.is_member %}<a href="{{ url_for('membership') }}">⭐ Upgrade</a>{% endif %}
+            <a href="{{ url_for('logout') }}">Logout</a>
+        {% else %}
+            <a href="{{ url_for('login') }}">Login</a>
+            <a href="{{ url_for('register') }}">Register</a>
+        {% endif %}
+    </div>
+</nav>
+<div class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</div>
+</body>
+</html>

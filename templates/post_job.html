@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Post a Job{% endblock %}
+{% block content %}
+<h1>Post a Job</h1>
+<div class="card">
+    <form method="POST">
+        <label>Job Title</label>
+        <input type="text" name="job_title" required>
+
+        <label>Company Name</label>
+        <input type="text" name="company_name" required>
+
+        <label>Job Description</label>
+        <textarea name="description" style="height:150px;" required></textarea>
+
+        <label>Required Education Level (e.g. Bachelor's, Master's)</label>
+        <input type="text" name="required_education" required>
+
+        <label>Required Skills (comma-separated, e.g. Python, SQL, Communication)</label>
+        <input type="text" name="required_skills" required>
+
+        <label>Minimum Years of Experience Required</label>
+        <input type="number" name="years_experience" min="0" value="0" required>
+
+        <label>Work Mode</label>
+        <select name="work_mode">
+            <option value="On-site">On-site</option>
+            <option value="Remote">Remote</option>
+            <option value="Hybrid">Hybrid</option>
+        </select>
+
+        <label>Job Location (e.g. Sydney, NSW)</label>
+        <input type="text" name="location" required>
+
+        <label>Salary Range (e.g. $80,000 - $100,000)</label>
+        <input type="text" name="salary_range" placeholder="Optional">
+
+        <button class="btn btn-primary" type="submit">Publish Job Posting</button>
+    </form>
+</div>
+{% endblock %}

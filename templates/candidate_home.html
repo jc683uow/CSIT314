@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Browse Jobs{% endblock %}
+{% block content %}
+<h1>Browse Job Postings</h1>
+
+<form method="GET">
+    <div class="search-bar">
+        <input type="text" name="q" placeholder="🔍 Search keywords (fuzzy)..." value="{{ keyword }}">
+        <input type="text" name="location" placeholder="📍 Location..." value="{{ location_filter }}">
+        <select name="work_mode">
+            <option value="">All work modes</option>
+            {% for m in ['Remote','On-site','Hybrid'] %}
+                <option value="{{ m }}" {% if work_mode_filter == m %}selected{% endif %}>{{ m }}</option>
+            {% endfor %}
+        </select>
+        <input type="number" name="experience" placeholder="Max exp required" min="0" value="{{ exp_filter }}">
+        <button class="btn btn-primary" type="submit">Search</button>
+        {% if keyword or location_filter or work_mode_filter or exp_filter %}
+            <a class="btn btn-secondary" href="{{ url_for('candidate_home') }}">Clear</a>
+        {% endif %}
+    </div>
+</form>
+
+<p style="font-size:14px; color:#555; margin-bottom:16px;">
+    {{ jobs|length }} job(s) found
+    {% if keyword %} for "<strong>{{ keyword }}</strong>"{% endif %}
+</p>
+
+{% if jobs %}
+    {% for job in jobs %}
+    <div class="card">
+        <h3>{{ job.job_title }}</h3>
+        <p>
+            <strong>{{ job.company_name }}</strong> &nbsp;·&nbsp;
+            📍 {{ job.location }} &nbsp;·&nbsp;
+            <span class="badge">{{ job.work_mode }}</span>
+            {% if job.salary_range %}&nbsp;·&nbsp; 💰 {{ job.salary_range }}{% endif %}
+        </p>
+        <p style="margin-top:8px;">{{ job.description[:200] }}{% if job.description|length > 200 %}...{% endif %}</p>
+        <p style="margin-top:8px;">
+            <span class="tag">📚 {{ job.required_education }}</span> &nbsp;
+            <span class="tag">⏱ {{ job.years_experience }}+ yrs exp</span>
+        </p>
+        <p style="margin-top:6px;">
+            {% for skill in job.required_skills.split(',') %}
+                <span class="badge">{{ skill.strip() }}</span>
+            {% endfor %}
+        </p>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty">No jobs found. Try different keywords or clear filters.</div>
+{% endif %}
+{% endblock %}

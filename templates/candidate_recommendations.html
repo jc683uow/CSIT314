@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Job Recommendations{% endblock %}
+{% block content %}
+<h1>🎯 Recommended Jobs For You</h1>
+
+{% if is_member %}
+    <div class="membership-banner">⭐ <strong>Member benefit:</strong> Showing all {{ jobs|length }} matched jobs (unlimited).</div>
+{% else %}
+    <div class="membership-banner">
+        Showing Top 10 recommendations. 
+        <a href="{{ url_for('membership') }}">⭐ Upgrade to Member</a> for unlimited results.
+    </div>
+{% endif %}
+
+{% if jobs %}
+    {% for job in jobs %}
+    <div class="card">
+        <h3>{{ job.job_title }}</h3>
+        <p>
+            <strong>{{ job.company_name }}</strong> &nbsp;·&nbsp;
+            📍 {{ job.location }} &nbsp;·&nbsp;
+            <span class="badge">{{ job.work_mode }}</span>
+            {% if job.salary_range %}&nbsp;·&nbsp; 💰 {{ job.salary_range }}{% endif %}
+        </p>
+        <p style="margin-top:8px;">{{ job.description[:200] }}{% if job.description|length > 200 %}...{% endif %}</p>
+        <p style="margin-top:8px;">
+            <span class="tag">📚 {{ job.required_education }}</span> &nbsp;
+            <span class="tag">⏱ {{ job.years_experience }}+ yrs exp</span>
+        </p>
+        <p style="margin-top:6px;">
+            {% for skill in job.required_skills.split(',') %}
+                <span class="badge">{{ skill.strip() }}</span>
+            {% endfor %}
+        </p>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty">No job postings available yet. Check back later!</div>
+{% endif %}
+{% endblock %}

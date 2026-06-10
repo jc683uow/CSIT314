@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Recommended Candidates{% endblock %}
+{% block content %}
+<a href="{{ url_for('my_jobs') }}" style="font-size:14px; color:#1a73e8;">← Back to My Jobs</a>
+<h1 style="margin-top:12px;">🎯 Recommended Candidates for "{{ job.job_title }}"</h1>
+
+{% if is_member %}
+    <div class="membership-banner">⭐ <strong>Member benefit:</strong> Showing all {{ candidates|length }} matched candidates (unlimited).</div>
+{% else %}
+    <div class="membership-banner">
+        Showing Top 10 candidates.
+        <a href="{{ url_for('membership') }}">⭐ Upgrade to Member</a> for unlimited results.
+    </div>
+{% endif %}
+
+{% if candidates %}
+    {% for c in candidates %}
+    <div class="card">
+        <h3>{{ c.full_name or 'Unnamed Candidate' }}</h3>
+        <p>
+            {{ c.email }} &nbsp;·&nbsp;
+            <span class="tag">📚 {{ c.education }}</span> &nbsp;·&nbsp;
+            <span class="tag">🎓 {{ c.major }}</span> &nbsp;·&nbsp;
+            <span class="tag">⏱ {{ c.years_experience }} yrs exp</span>
+            {% if c.preferred_work_mode %}&nbsp;·&nbsp; <span class="badge">{{ c.preferred_work_mode }}</span>{% endif %}
+            {% if c.preferred_location %}&nbsp;·&nbsp; 📍 {{ c.preferred_location }}{% endif %}
+        </p>
+        {% if c.bio %}
+            <p style="margin-top:8px;">{{ c.bio[:180] }}{% if c.bio|length > 180 %}...{% endif %}</p>
+        {% endif %}
+        {% if c.work_experience %}
+            <p style="margin-top:6px; font-size:13px; color:#666;"><strong>Experience:</strong> {{ c.work_experience[:120] }}{% if c.work_experience|length > 120 %}...{% endif %}</p>
+        {% endif %}
+        <p style="margin-top:8px;">
+            {% for skill in (c.skills or '').split(',') %}
+                {% if skill.strip() %}<span class="badge">{{ skill.strip() }}</span>{% endif %}
+            {% endfor %}
+        </p>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="empty">No candidates have registered yet.</div>
+{% endif %}
+{% endblock %}
